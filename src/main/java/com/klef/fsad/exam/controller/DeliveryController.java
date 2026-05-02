@@ -14,21 +14,13 @@ public class DeliveryController {
     @Autowired
     private DeliveryService deliveryService;
 
-    // ─────────────────────────────────────────────
-    // POST: Add Delivery
-    // URL: POST http://localhost:8080/delivery/add
-    // Body: JSON with delivery details
-    // ─────────────────────────────────────────────
     @PostMapping("/add")
     public ResponseEntity<String> addDelivery(@RequestBody Delivery delivery) {
         String response = deliveryService.addDelivery(delivery);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    // ─────────────────────────────────────────────
-    // DELETE: Delete Delivery by ID
-    // URL: DELETE http://localhost:8080/delivery/delete/{id}
-    // ─────────────────────────────────────────────
+    
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> deleteDelivery(@PathVariable Long id) {
         String response = deliveryService.deleteDelivery(id);

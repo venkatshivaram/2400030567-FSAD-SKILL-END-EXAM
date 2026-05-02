@@ -32,11 +32,11 @@ public class Delivery {
     @Column(name = "weight")
     private Double weight;
 
-    // Default Constructor
+    
     public Delivery() {
     }
 
-    // Parameterized Constructor
+  
     public Delivery(Long deliveryId, String name, LocalDate date, String status,
                     String address, String recipientName, String contactNumber, Double weight) {
         this.deliveryId = deliveryId;
@@ -49,7 +49,7 @@ public class Delivery {
         this.weight = weight;
     }
 
-    // Getters and Setters
+    
     public Long getDeliveryId() {
         return deliveryId;
     }

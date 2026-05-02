@@ -11,15 +11,15 @@ public class DeliveryServiceImpl implements DeliveryService {
     @Autowired
     private DeliveryRepository deliveryRepository;
 
-    // Add Delivery - POST
+    
     @Override
     public String addDelivery(Delivery delivery) {
-        // Validate that Delivery ID is provided manually and is not null
+       
         if (delivery.getDeliveryId() == null) {
             return "Delivery ID must be provided manually and cannot be null!";
         }
 
-        // Check if Delivery ID already exists
+        
         if (deliveryRepository.existsById(delivery.getDeliveryId())) {
             return "Delivery with ID " + delivery.getDeliveryId() + " already exists!";
         }
@@ -28,10 +28,10 @@ public class DeliveryServiceImpl implements DeliveryService {
         return "Delivery Added Successfully with ID: " + delivery.getDeliveryId();
     }
 
-    // Delete Delivery - DELETE
+    
     @Override
     public String deleteDelivery(Long deliveryId) {
-        // Check if Delivery exists before deleting
+        
         if (!deliveryRepository.existsById(deliveryId)) {
             return "Delivery with ID " + deliveryId + " not found!";
         }
